@@ -1,0 +1,47 @@
+<h1 class="page-title">Bem-vindo</h1>
+<p class="muted">Entre na sua conta ou crie um cadastro para continuar.</p>
+
+<section class="section">
+  <h2 class="section-title">Entrar</h2>
+  <%= form_with url: login_path, method: :post, local: true do |f| %>
+    <div class="field">
+      <%= f.label :email, "E-mail", class: "label" %>
+      <%= f.email_field :email, required: true, autofocus: true, autocomplete: "email", class: "input" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password, "Senha", class: "label" %>
+      <%= f.password_field :password, required: true, autocomplete: "current-password", class: "input" %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Entrar", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <h2 class="section-title">Cadastrar</h2>
+  <%= form_with model: User.new, url: register_path, local: true do |f| %>
+    <div class="field">
+      <%= f.label :email, "E-mail", class: "label" %>
+      <%= f.email_field :email, required: true, autocomplete: "email", class: "input" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password, "Senha", class: "label" %>
+      <%= f.password_field :password, required: true, autocomplete: "new-password", class: "input" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password_confirmation, "Confirmar senha", class: "label" %>
+      <%= f.password_field :password_confirmation, required: true, autocomplete: "new-password", class: "input" %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Cadastrar", class: "btn" %>
+    </div>
+  <% end %>
+</section>

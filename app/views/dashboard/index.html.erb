@@ -1,0 +1,7 @@
+<h1 class="page-title">Painel</h1>
+
+<p class="muted">Você entrou como <strong><%= current_user.email %></strong>.</p>
+
+<div class="actions">
+  <%= button_to "Sair", logout_path, method: :delete, class: "btn" %>
+</div>
